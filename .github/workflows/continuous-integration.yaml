@@ -13,15 +13,15 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v7
 
-      - name: Setup dotnet 10.x
+      - name: Setup dotnet 11.x
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.x'
 
       - name: Restore
         shell: pwsh
-        run: dotnet restore
+        run: dotnet restore src/KeepSlim/KeepSlim.csproj
 
       - name: Build
         shell: pwsh
-        run: dotnet build --configuration Release
+        run: dotnet build --configuration Release src/KeepSlim/KeepSlim.csproj
